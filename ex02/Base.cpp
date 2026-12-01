@@ -6,23 +6,25 @@
 /*   By: mrapp-he <mrapp-he@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/02 13:23:21 by mrapp-he          #+#    #+#             */
-/*   Updated: 2026/10/02 13:38:53 by mrapp-he         ###   ########.fr       */
+/*   Updated: 2026/12/01 22:13:22 by mrapp-he         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Base.hpp"
+#include "A.hpp"
+#include "B.hpp"
+#include "C.hpp"
 
 Base::~Base() {}
 
 Base* generate(void) {
-	std::srand(static_cast<unsigned int>(std::time(NULL)));
 	switch (std::rand() % 3) {
 		case 0:
-			return new A();
+			return (new A());
 		case 1:
-			return new B();
+			return (new B());
 		default:
-			return new C();
+			return (new C());
 	}
 }
 
@@ -30,29 +32,29 @@ void identify(Base* p) {
 	if (p == NULL)
 		return;
 	if (dynamic_cast<A*>(p) != NULL)
-		std::cout << "A" << std::endl;
+		std::cout << "A\n";
 	else if (dynamic_cast<B*>(p) != NULL)
-		std::cout << "B" << std::endl;
+		std::cout << "B\n";
 	else if (dynamic_cast<C*>(p) != NULL)
-		std::cout << "C" << std::endl;
+		std::cout << "C\n";
 	else
-		std::cout << "Unknown" << std::endl;
+		std::cout << "Unknown\n";
 }
 
 void identify(Base& p) {
 	try {
-		dynamic_cast<A&>(p);
-		std::cout << "A" << std::endl;
+		static_cast<void>(dynamic_cast<A&>(p));
+		std::cout << "A\n";
 	} catch (...) {
 		try {
-			dynamic_cast<B&>(p);
-			std::cout << "B" << std::endl;
+			static_cast<void>(dynamic_cast<B&>(p));
+			std::cout << "B\n";
 		} catch (...) {
 			try {
-				dynamic_cast<C&>(p);
-				std::cout << "C" << std::endl;
+				static_cast<void>(dynamic_cast<C&>(p));
+				std::cout << "C\n";
 			} catch (...) {
-				std::cout << "Unknown" << std::endl;
+				std::cout << "Unknown\n";
 			}
 		}
 	}

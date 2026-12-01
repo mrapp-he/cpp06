@@ -6,7 +6,7 @@
 /*   By: mrapp-he <mrapp-he@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/02 13:23:14 by mrapp-he          #+#    #+#             */
-/*   Updated: 2026/10/02 13:38:53 by mrapp-he         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:57:33 by mrapp-he         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,6 @@
 # include <cstdlib>
 # include <ctime>
 # include <iostream>
-# include "A.hpp"
-# include "B.hpp"
-# include "C.hpp"
 
 class Base {
 	public:

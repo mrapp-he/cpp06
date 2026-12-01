@@ -14,9 +14,9 @@
 
 int main(int ac, char **av) {
 	if (ac < 2)
-		return (std::cerr << "Missing argument!" << std::endl, 1);
+		return (std::cerr << "Missing argument!\n", 1);
 	else if (ac > 2)
-		return (std::cerr << "Too many arguments!" << std::endl, 1);
+		return (std::cerr << "Too many arguments!\n", 1);
 	ScalarConverter::convert(av[1]);
 	return (0);
 }
